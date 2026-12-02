@@ -100,6 +100,7 @@ DEV_SCHEDULE = {
     1397: [("NVDAX", "buy", 544211762)],
 }
 # --------------------------------------------------------------------------
+
 # Constants of the market model / strategy.
 # --------------------------------------------------------------------------
 
@@ -233,7 +234,8 @@ class Bot:
                 orders.append(self.buy_order(symbol, notional))
                 spent += notional
         return orders
-    # -- race engine ---------------------------------------------------------
+    
+  # -- race engine ---------------------------------------------------------
 
     def entry_price(self, symbol):
         qty, cost = self.positions[symbol]
@@ -363,7 +365,8 @@ class Bot:
                     orders.append(self.buy_order(best_symbol, notional))
                     self.forced_exit[best_symbol] = seq + 20
         return orders
-    # -- wire loop -------------------------------------------------------------
+    
+  # -- wire loop -------------------------------------------------------------
 
     def on_hello(self, msg):
         self.hello = msg
